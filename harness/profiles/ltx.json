@@ -1,0 +1,67 @@
+{
+  "id": "ltx25_shared_nogrid_short_native129_v2_1_candidate",
+  "backend": "LTX-2.5 Layout-to-Render",
+  "model": "ltx-2.5-22b-distilled",
+  "lora": "layout-to-render-1.0",
+  "status": "prepared_not_launched",
+  "prompt": {
+    "author_instructions": "Keep the required outer response schema and six prompt sections for audit. Only detailed_description is sent to LTX. First inspect this segment's current RGB, reference preview/motion, scoped object evidence and permitted history; decide what is relevant to this segment. Write one compact natural-English paragraph, usually 3\u20134 short sentences and about 45\u201380 words (20\u2013180 allowed). Order: (1) briefly identify the scene in its supported original visual style; (2) state the exact current camera/subject motion, without repeating it; (3) preserve only salient scene features and distinguishing appearance of objects visible now or plausibly relevant to this segment. Do not copy the initial caption or enumerate every remembered object. For supported conditional identities use one short ending clause such as 'Keep [object] [known attribute] whenever it returns to view.' Combine a few attributes only when actually relevant; avoid long 'If A with ..., B with ..., or C with ...' lists, accessory inventories, provenance explanations and repeated uncertainty. Preserve important identity attributes rather than deleting them to shorten the prose. Do not force objects into view, assign uncertain positions, restore contradicted state, or invent unseen activity. Reference supplies prescribed motion/layout; RGB and permitted history supply appearance. Keep all evidence reasoning, confidence and reference-role analysis in outer findings/reason, not model prose. No H3 tags, labels, audio placeholders, or grid/gray/reference prohibitions in detailed_description. Preserve photographic, cartoon, CG or other original style; never force photorealism. Keep exact task motion and relevant natural actor activity. Historical images are agent evidence only, not additional LTX image conditions. This final model-specific brevity policy governs the prose format.",
+    "baseline_instructions": "Use one compact paragraph, usually 3\u20134 short sentences and about 45\u201380 words (20\u2013180 allowed): identify the current scene in its original visual style; state the exact camera/subject motion once; retain a few salient appearance features and supported natural activity. Use only the baseline current image and official task text. Do not invent reference or harness memory. Do not enumerate the original caption, restore absent objects, or force photorealism on stylized scenes. No headings, H3 tags, reference discussion or audio placeholders.",
+    "extraction": "detailed_description only, all authored motion sentences retained",
+    "negative_reference_paragraph": false
+  },
+  "reference": {
+    "policy": "ltx_all_no_grid_v1",
+    "rotation": "No scaffold grid; preserve object structure",
+    "translation": "No scaffold grid; preserve object structure",
+    "mixed": "No scaffold grid; preserve object structure",
+    "depth_or_edge_conversion": false,
+    "trajectory": "prepared approved task, initial scene-scale and declared locomotion contract",
+    "temporal_adapter": "129 native frames at 24 FPS; no held padding, output trimming or retiming"
+  },
+  "harness": {
+    "version": "shared_harness_v2_1_candidate",
+    "world_update": "unchanged: last-frame observations, SAM3/VGGT, shared-observation alignment, revisit reuse",
+    "baseline_state": "separate causal output chain",
+    "history": "agent evidence only, no extra historical image model conditioning"
+  },
+  "invariants": {
+    "seed": 42,
+    "width": 1344,
+    "height": 768,
+    "fps": 24,
+    "native_frames": 129,
+    "valid_frames": 129
+  },
+  "evidence": [
+    {
+      "path": "artifacts/ltx_chair_street_prompt_ablation_20261104",
+      "finding": "User preferred short_scene for reduced leakage",
+      "scope": "single case"
+    },
+    {
+      "path": "artifacts/warmup/ltx_short_prompt_transfer_20261104",
+      "finding": "User reports improvement, not resolution",
+      "scope": "selected developmental cases"
+    },
+    {
+      "path": "artifacts/ltx_chair_street_grid_spacing_20261104",
+      "finding": "User reports no-grid worse for this yaw; all spacings leak",
+      "scope": "single-case spacing comparison"
+    }
+  ],
+  "limitations": [
+    "Not a universal best reference or prompt",
+    "Remaining grid/proxy leakage",
+    "Full benchmark policy fixed before this run; no adaptive cherry-picking"
+  ],
+  "knowledge_update": "new profile version after paired evidence; never mutate a running campaign snapshot",
+  "change_reason": "User approved concise scene \u2192 motion \u2192 relevant identity attributes. Agent selects content using segment reference and causal evidence; no fixed object list.",
+  "temporal_adapter": {
+    "task_frames": 129,
+    "native_frames": 129,
+    "fps": 24,
+    "trim": false,
+    "retime": false
+  }
+}

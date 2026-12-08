@@ -1,0 +1,66 @@
+{
+  "id": "wan22_full_fleet_openworld_v1",
+  "backend": "Wan2.2-Fun-5B-Control original BF16",
+  "model": "Wan2.2-Fun-5B-Control original BF16",
+  "status": "prepared_not_launched",
+  "prompt": {
+    "author_instructions": "Write plain English for Wan2.2-Fun-5B-Control original BF16, 80–170 words when sufficient. Only detailed_description is delivered to the model; put ALL essential instructions there. Begin with the exact segment motion, preserving its full progression and current scene style. The current RGB supplies appearance. Explicitly state that the coarse reference supplies spatial layout, occlusion and camera/subject motion only: do not copy its gray shading, surface patterns or blank background. Blank reference regions mean unknown content, not empty or white real surfaces; reveal plausible scene continuation using available task and causal visual-memory evidence. Preserve photographic/stylized identity from the current image. Rotation is in place unless this segment requests translation. Relative upward/downward turns do not prescribe an absolute final viewing direction. Do not add return motion or freeze scene composition. Historical photographs are Agent evidence only: use_image_memory=false. No H3 tags or audio placeholders in detailed_description. Keep the six outer audit sections.  The reference is not a complete inventory. Naturally reveal plausible new objects, scenery and activity beyond it; blank regions mean unknown, not empty space. Do not restrict the generated scene to listed reference objects. Keep observed memory facts distinct from plausible unseen completion.",
+    "baseline_instructions": "Use one compact paragraph, usually 3–4 short sentences and about 45–80 words (20–180 allowed): identify the current scene in its original visual style; state the exact camera/subject motion once; retain a few salient appearance features and supported natural activity. Use only the baseline current image and official task text. Do not invent reference or harness memory. Do not enumerate the original caption, restore absent objects, or force photorealism on stylized scenes. No headings, H3 tags, reference discussion or audio placeholders.",
+    "extraction": "detailed_description only, all authored motion sentences retained",
+    "negative_reference_paragraph": false
+  },
+  "reference": {
+    "policy": "ltx_all_no_grid_v1",
+    "rotation": "No scaffold grid; preserve object structure",
+    "translation": "No scaffold grid; preserve object structure",
+    "mixed": "No scaffold grid; preserve object structure",
+    "depth_or_edge_conversion": false,
+    "trajectory": "prepared approved task, initial scene-scale and declared locomotion contract",
+    "temporal_adapter": "121 native frames at24fps; original total extent preserved; no video retiming"
+  },
+  "harness": {
+    "version": "shared_harness_v2_1_candidate",
+    "world_update": "unchanged: last-frame observations, SAM3/VGGT, shared-observation alignment, revisit reuse",
+    "baseline_state": "separate causal output chain",
+    "history": "agent evidence only, no extra historical image model conditioning"
+  },
+  "invariants": {
+    "seed": 42,
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "native_frames": 129,
+    "valid_frames": 129
+  },
+  "evidence": [
+    {
+      "path": "artifacts/ltx_chair_street_prompt_ablation_20261104",
+      "finding": "User preferred short_scene for reduced leakage",
+      "scope": "single case"
+    },
+    {
+      "path": "artifacts/warmup/ltx_short_prompt_transfer_20261104",
+      "finding": "User reports improvement, not resolution",
+      "scope": "selected developmental cases"
+    },
+    {
+      "path": "artifacts/ltx_chair_street_grid_spacing_20261104",
+      "finding": "User reports no-grid worse for this yaw; all spacings leak",
+      "scope": "single-case spacing comparison"
+    }
+  ],
+  "limitations": [
+    "Not a universal best reference or prompt",
+    "Remaining grid/proxy leakage",
+    "Full benchmark policy fixed before this run; no adaptive cherry-picking"
+  ],
+  "knowledge_update": "new profile version after paired evidence; never mutate a running campaign snapshot",
+  "change_reason": "User approved concise scene → motion → relevant identity attributes. Agent selects content using segment reference and causal evidence; no fixed object list.",
+  "temporal_adapter": {
+    "task_frames": 129,
+    "native_frames": 129,
+    "fps": 24,
+    "trim": false,
+    "retime": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "policy": "far_background_v2_harness",
+  "sources": {
+    "scripts/far_agent.py": "e98e5060874d366165e75a3ab6455aeab21555bdd25104e6a8b2cad70708562b",
+    "scripts/far_background.py": "80c2f8475eb02326be16ed41fcadf4dd5ecb4b96af6fe5c7181da90c1d8f1df9",
+    "scripts/far_cli.py": "460264f07bb279d97e0d7f74d22f3ca1dd0d2ba4067ce3232dce64bf7565634d",
+    "scripts/far_entry.py": "43d8af0a0204817c30eda66423bba39cf0d9bf6054248f426d74a21dbdbacfa1",
+    "scripts/far_geometry.py": "4f99b2a3110b1695e7456eeaffb04c44b9becb14ed8cfa3fcaf5b46a60d76a29",
+    "scripts/far_runtime.py": "861302469397e22ce9dad2059e5f5785c47666c997d96e49809d80af267ce9b8",
+    "scripts/far_state.py": "52e2f5a95eaf5215320c6a697935328f8adadccfed730f573e66f4e71303c2cf",
+    "scripts/scale_estimator.py": "3c813271a4fe1d1c8b5cbd36a99c3c6874d8c6f40573d49aa8ca52e2215bc5ad",
+    "scripts/test_far_harness.py": "0d66ce97fee8273f379aa6704788a715f6a5da012b037d07ab2533afd7393585"
+  }
+}
